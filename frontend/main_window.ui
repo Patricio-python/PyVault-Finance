@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1120</width>
+    <height>740</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Cofre Financeiro Pessoal</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #F4F6F9;
+    font-family: &quot;Segoe UI&quot;, Arial, sans-serif;
+}
+
+QComboBox, QLineEdit, QDoubleSpinBox, QDateEdit {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: #1F2937;
+    font-size: 13px;
+    min-height: 24px;
+}
+
+QComboBox:focus, QLineEdit:focus, QDoubleSpinBox:focus, QDateEdit:focus {
+    border: 2px solid #1E3A8A;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="layout_principal">
+    <property name="spacing">
+     <number>18</number>
+    </property>
+    <property name="leftMargin">
+     <number>24</number>
+    </property>
+    <property name="topMargin">
+     <number>20</number>
+    </property>
+    <property name="rightMargin">
+     <number>24</number>
+    </property>
+    <property name="bottomMargin">
+     <number>20</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="header_layout">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="lbl_titulo_app">
+        <property name="styleSheet">
+         <string notr="true">font-size: 22px;
+font-weight: bold;
+color: #1E3A8A;</string>
+        </property>
+        <property name="text">
+         <string>Controle Financeiro</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_modo_visualizacao">
+        <property name="styleSheet">
+         <string notr="true">color: #64748B;
+font-size: 13px;
+font-weight: bold;</string>
+        </property>
+        <property name="text">
+         <string>Visualizar:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="combo_modo_filtro">
+        <property name="minimumSize">
+         <size>
+          <width>165</width>
+          <height>38</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QComboBox {
+    background-color: #EFF6FF;
+    border: 1px solid #93C5FD;
+    color: #1E3A8A;
+    font-weight: bold;
+}</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>Últimos 30 dias</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Mês específico</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Ano específico</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="combo_mes">
+        <property name="minimumSize">
+         <size>
+          <width>130</width>
+          <height>38</height>
+         </size>
+        </property>
+        <item>
+         <property name="text">
+          <string>Janeiro</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Fevereiro</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Março</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Abril</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Maio</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Junho</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Julho</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Agosto</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Setembro</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Outubro</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Novembro</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Dezembro</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="combo_ano">
+        <property name="minimumSize">
+         <size>
+          <width>95</width>
+          <height>38</height>
+         </size>
+        </property>
+        <item>
+         <property name="text">
+          <string>2026</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2027</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2028</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2029</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2030</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2031</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2032</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2033</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2034</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2035</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2036</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2037</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2038</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2039</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2040</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="cards_kpi_layout">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="lbl_ganhos">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>75</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #FFFFFF;
+color: #10B981;
+border-left: 6px solid #10B981;
+border-radius: 8px;
+padding: 16px;
+font-size: 18px;
+font-weight: bold;</string>
+        </property>
+        <property name="text">
+         <string>Ganhos: R$ 0,00</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_gastos">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>75</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #FFFFFF;
+color: #EF4444;
+border-left: 6px solid #EF4444;
+border-radius: 8px;
+padding: 16px;
+font-size: 18px;
+font-weight: bold;</string>
+        </property>
+        <property name="text">
+         <string>Gastos: R$ 0,00</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_saldo">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>75</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #FFFFFF;
+color: #1E3A8A;
+border-left: 6px solid #1E3A8A;
+border-radius: 8px;
+padding: 16px;
+font-size: 18px;
+font-weight: bold;</string>
+        </property>
+        <property name="text">
+         <string>Saldo: R$ 0,00</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QFrame" name="frame_formulario">
+      <property name="styleSheet">
+       <string notr="true">QFrame#frame_formulario {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+}</string>
+      </property>
+      <layout class="QVBoxLayout" name="layout_form_interno">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>16</number>
+       </property>
+       <property name="topMargin">
+        <number>14</number>
+       </property>
+       <property name="rightMargin">
+        <number>16</number>
+       </property>
+       <property name="bottomMargin">
+        <number>14</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lbl_novo_lancamento">
+         <property name="styleSheet">
+          <string notr="true">font-size: 14px;
+font-weight: bold;
+color: #1F2937;</string>
+         </property>
+         <property name="text">
+          <string>Novo Lançamento (Escolha a data exata da movimentação)</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="campos_layout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <item>
+          <widget class="QDateEdit" name="input_data">
+           <property name="minimumSize">
+            <size>
+             <width>125</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="maximumDateTime">
+            <datetime>
+             <hour>23</hour>
+             <minute>59</minute>
+             <second>59</second>
+             <year>3000</year>
+             <month>12</month>
+             <day>31</day>
+            </datetime>
+           </property>
+           <property name="minimumDate">
+            <date>
+             <year>2025</year>
+             <month>9</month>
+             <day>14</day>
+            </date>
+           </property>
+           <property name="displayFormat">
+            <string>dd/MM/yyyy</string>
+           </property>
+           <property name="calendarPopup">
+            <bool>true</bool>
+           </property>
+           <property name="date">
+            <date>
+             <year>2027</year>
+             <month>1</month>
+             <day>1</day>
+            </date>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="combo_tipo">
+           <property name="minimumSize">
+            <size>
+             <width>105</width>
+             <height>38</height>
+            </size>
+           </property>
+           <item>
+            <property name="text">
+             <string>GANHO</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>GASTO</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="combo_categoria">
+           <property name="minimumSize">
+            <size>
+             <width>155</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="editable">
+            <bool>true</bool>
+           </property>
+           <item>
+            <property name="text">
+             <string>Salário</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Bônus</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Serviços Extras</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Luz</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Água</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Telefone / Internet</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Comida</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="input_descricao">
+           <property name="minimumSize">
+            <size>
+             <width>200</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="placeholderText">
+            <string>Descrição opcional (ex: Supermercado, Freela...)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDoubleSpinBox" name="input_valor">
+           <property name="minimumSize">
+            <size>
+             <width>145</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="prefix">
+            <string>R$ </string>
+           </property>
+           <property name="maximum">
+            <double>99999999.989999994635582</double>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_adicionar">
+           <property name="minimumSize">
+            <size>
+             <width>115</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    background-color: #1E3A8A;
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 6px;
+    padding: 8px 16px;
+}
+QPushButton:hover {
+    background-color: #1D4ED8;
+}
+QPushButton:pressed {
+    background-color: #172554;
+}</string>
+           </property>
+           <property name="text">
+            <string>Salvar</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="graficos_layout" stretch="1,2">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <item>
+       <widget class="QWidget" name="widget_grafico_mes" native="true">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #FFFFFF;
+border-radius: 10px;
+border: 1px solid #E2E8F0;</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="widget_grafico_ano" native="true">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #FFFFFF;
+border-radius: 10px;
+border: 1px solid #E2E8F0;</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1120</width>
+     <height>21</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

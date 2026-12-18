@@ -2,7 +2,8 @@
 
 Aplicação desktop para controle financeiro pessoal desenvolvida em **Python**, focada em privacidade de dados, clareza visual e arquitetura modular com separação entre **Backend** e **Frontend**.
 
-![Python](https://shields.io)
+[![Python](https://shields.io)](https://img.shields.io/badge/Label%3A%20Python%20%7C%20Message%3A%203.10%2B%20%7C%20Color%3A%203776AB
+)
 ![PyQt5](https://shields.io)
 ![SQLCipher](https://shields.io)
 ![Matplotlib](https://shields.io)
